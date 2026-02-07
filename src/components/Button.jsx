@@ -3,7 +3,7 @@ const Button = (props) => {
         className = '',
         type = 'button',
         children,
-
+        isDisabled
 
 
     } = props
@@ -12,6 +12,7 @@ const Button = (props) => {
         <button
             className={`button ${className}`}
             type={type}
+            disabled={isDisabled}
         >
             {children}
         </button>
