@@ -1,12 +1,14 @@
+import { useContext } from 'react'
 import Button from './Button'
 import Field from "./Field"
+import { TaskContext } from '../context/TasksContext'
 
-const AddTaskForm = (props) => {
+const AddTaskForm = () => {
   const {
     addTask,
     newTaskTitle,
     setNewTaskTitle
-  } = props
+  } = useContext(TaskContext)
 
   const onSubmit = (event) => {
     event.preventDefault()

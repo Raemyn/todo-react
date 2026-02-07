@@ -1,24 +1,23 @@
-import { memo } from "react";
+import { memo, useContext } from "react";
 import TodoItem from "./TodoItem"
+import { TaskContext } from "../context/TasksContext";
 
-const TodoList = (props) => {
-  
-  
+const TodoList = () => {
+
+
   const {
-    tasks = [],
+    tasks,
     filteredTasks,
-    onDeleteTaskButtonClick,
-    onTaskCompleteChange,
-  } = props
+  } = useContext(TaskContext)
 
 
 
   const hasTasks = tasks.length > 0
   const isEmptyFilteredTasks = filteredTasks?.length === 0;
   if (!hasTasks) {
- 
-       return   <div className="todo__empty-message">There are no tasks yet</div>
-    
+
+    return <div className="todo__empty-message">There are no tasks yet</div>
+
   }
 
   if (hasTasks && isEmptyFilteredTasks) {
@@ -33,8 +32,6 @@ const TodoList = (props) => {
           id={task.id}
           title={task.title}
           isDone={task.isDone}
-          onDeleteTaskButtonClick={onDeleteTaskButtonClick}
-          onTaskCompleteChange={onTaskCompleteChange}
         />
       ))}
     </ul>
