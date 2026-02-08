@@ -1,11 +1,15 @@
-import Todo from "./components/Todo"
-import { TaskProvider } from "./context/TasksContext"
+import Router from "./Router"
+import TaskPage from "./pages/TaskPage"
+import TasksPage from "./pages/TasksPage"
 
 const App = () => {
+  const routes = {
+    '/': TasksPage,
+    '/tasks/:id': TaskPage,
+    '*': () => <h1>404 Page not found</h1>,
+  }
   return (
-    <TaskProvider>
-      <Todo title="To Do List" />
-    </TaskProvider>
+    <Router routes={routes} />
 
   )
 }
